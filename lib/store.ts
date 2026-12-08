@@ -1,4 +1,5 @@
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 import type { DbShape } from "./types";
 import { seedDb } from "./seed";
@@ -9,9 +10,15 @@ import { seedDb } from "./seed";
  * All API route handlers read and write through these helpers so the whole
  * app shares one consistent view of the data. The database lives in
  * data/db.json and is created from the seed data on first run.
+ *
+ * On Vercel the deployment bundle is read-only, so the database file is
+ * kept in the instance's writable temp directory instead (seeded on
+ * first run, exactly like a local first run).
  */
 
-const DB_PATH = path.join(process.cwd(), "data", "db.json");
+const DB_PATH = process.env.VERCEL
+  ? path.join(os.tmpdir(), "meetmind-db.json")
+  : path.join(process.cwd(), "data", "db.json");
 
 let cache: DbShape | null = null;
 
