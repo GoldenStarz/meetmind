@@ -56,8 +56,9 @@ export async function summarizeNotes(
           `Notes:\n${notes}`,
       );
       if (summary) return { summary, aiMode: "gemini" };
-    } catch {
+    } catch (err) {
       // Fall through to the local fallback on any API error.
+      console.error("Gemini summarise failed, using fallback:", err);
     }
   }
   return { summary: fallbackSummary(title, notes), aiMode: "fallback" };
@@ -152,8 +153,9 @@ export async function extractActionItems(
           }));
         if (items.length > 0) return { items, aiMode: "gemini" };
       }
-    } catch {
+    } catch (err) {
       // Fall through to the local fallback on any API/parse error.
+      console.error("Gemini extract failed, using fallback:", err);
     }
   }
   return { items: fallbackExtract(notes, attendees), aiMode: "fallback" };
