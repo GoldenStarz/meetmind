@@ -36,7 +36,7 @@ responsibilities stay visible until they are done.
 | Tailwind CSS, responsive Flexbox/Grid layouts | All styling is Tailwind utility classes; layouts adapt from mobile to desktop |
 | REST API integration with Fetch, loading & error states | Route handlers under `app/api/…`; every page shows loading spinners and error panels with retry |
 | CRUD operations | Meetings: `GET/POST /api/meetings`, `GET/PATCH/DELETE /api/meetings/[id]`; Actions: `GET/POST /api/meetings/[id]/actions`, `GET /api/actions`, `PATCH/DELETE /api/actions/[id]` |
-| AI feature (meaningful, not a chatbot) | `POST /api/ai/summarize` and `POST /api/ai/extract`, powered by Google Gemini (`gemini-2.5-flash`) via the `@google/genai` SDK, with a built-in local fallback when no key is configured |
+| AI feature (meaningful, not a chatbot) | `POST /api/ai/summarize` and `POST /api/ai/extract`, powered by Google Gemini (`gemini-3.5-flash-lite`) via the `@google/genai` SDK, with a built-in local fallback when no key is configured |
 
 ## Tech stack
 
