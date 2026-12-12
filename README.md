@@ -80,3 +80,4 @@ context/        AppContext — global state via React Context API
 lib/            store.js (JSON store), seed.js, ai.js (Gemini + fallback)
 data/           db.json — created automatically on first run
 ```
+
