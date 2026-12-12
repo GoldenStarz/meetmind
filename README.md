@@ -30,9 +30,9 @@ responsibilities stay visible until they are done.
 | --- | --- |
 | Functional components, JSX, props & destructuring, reusable components | `components/` — Navbar, MeetingCard, StatCard, Button, Badge, Modal, SearchBar, ActionItemRow, SummaryPanel, MeetingForm, LoadingSpinner, ErrorState |
 | Routing & navigation | Next.js App Router: `/`, `/meetings`, `/meetings/[id]`, `/meetings/new`, `/meetings/[id]/edit`, `/actions` |
-| Hooks (`useState`, `useEffect`), event handling, objects/arrays in state | Throughout the pages and `context/AppContext.tsx` |
-| Controlled forms + validation | `components/MeetingForm.tsx` (inline errors, mirrors API validation) and the add-action form |
-| React Context API (`createContext`, Provider, `useContext`) | `context/AppContext.tsx` — `AppProvider` + `useApp()` hook share meetings, action items, search/filter state and CRUD helpers across all pages, avoiding prop drilling |
+| Hooks (`useState`, `useEffect`), event handling, objects/arrays in state | Throughout the pages and `context/AppContext.jsx` |
+| Controlled forms + validation | `components/MeetingForm.jsx` (inline errors, mirrors API validation) and the add-action form |
+| React Context API (`createContext`, Provider, `useContext`) | `context/AppContext.jsx` — `AppProvider` + `useApp()` hook share meetings, action items, search/filter state and CRUD helpers across all pages, avoiding prop drilling |
 | Tailwind CSS, responsive Flexbox/Grid layouts | All styling is Tailwind utility classes; layouts adapt from mobile to desktop |
 | REST API integration with Fetch, loading & error states | Route handlers under `app/api/…`; every page shows loading spinners and error panels with retry |
 | CRUD operations | Meetings: `GET/POST /api/meetings`, `GET/PATCH/DELETE /api/meetings/[id]`; Actions: `GET/POST /api/meetings/[id]/actions`, `GET /api/actions`, `PATCH/DELETE /api/actions/[id]` |
@@ -40,10 +40,10 @@ responsibilities stay visible until they are done.
 
 ## Tech stack
 
-- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **Next.js 16** (App Router) + **React 19** + **JavaScript**
 - **Tailwind CSS 4** for styling
 - **Google Gemini** (`@google/genai`) for the AI features — server-side only
-- A small **JSON file store** (`data/db.json`, seeded from `lib/seed.ts`) so the
+- A small **JSON file store** (`data/db.json`, seeded from `lib/seed.js`) so the
   project runs anywhere with zero database setup
 
 ## Getting started
@@ -77,6 +77,6 @@ app/            Pages (App Router) and API route handlers
   api/          REST endpoints: meetings, actions, ai
 components/     Reusable UI components
 context/        AppContext — global state via React Context API
-lib/            types.ts, store.ts (JSON store), seed.ts, ai.ts (Gemini + fallback)
+lib/            store.js (JSON store), seed.js, ai.js (Gemini + fallback)
 data/           db.json — created automatically on first run
 ```
