@@ -22,7 +22,21 @@ responsibilities stay visible until they are done.
 - **AI action-item extraction** — one click scans the notes for commitments
   ("Priya will…", "TODO: …") and creates action items with owners.
 - **Action items page** — every follow-up across all meetings, filterable by
-  status and owner.
+  status (including **overdue only**) and owner. Open items past their due
+  date are highlighted with an Overdue badge and sorted to the top, and the
+  dashboard reports how many are overdue.
+
+## Screenshots
+
+| Dashboard | Meetings |
+| --- | --- |
+| ![Dashboard](screenshots/01-dashboard.png) | ![Meetings list](screenshots/02-meetings-list.png) |
+
+| Meeting detail with AI summary | Action items |
+| --- | --- |
+| ![Meeting detail with AI summary](screenshots/03-meeting-detail-ai.png) | ![Action items](screenshots/04-action-items.png) |
+
+![New meeting form](screenshots/05-new-meeting-form.png)
 
 ## How the assignment requirements are covered
 
@@ -57,6 +71,13 @@ Open [http://localhost:3000](http://localhost:3000). The app seeds itself with s
 sample meetings and ten action items on first run, so every feature works
 immediately.
 
+Run the unit tests (fallback AI extraction/summary, overdue logic, and
+due-date validation) with:
+
+```bash
+npm test
+```
+
 ## Enabling live AI (optional)
 
 Without a key, the AI buttons use a built-in local fallback (extractive summary +
@@ -77,7 +98,9 @@ app/            Pages (App Router) and API route handlers
   api/          REST endpoints: meetings, actions, ai
 components/     Reusable UI components
 context/        AppContext — global state via React Context API
-lib/            store.js (JSON store), seed.js, ai.js (Gemini + fallback)
+lib/            store.js (JSON store), seed.js, ai.js (Gemini + fallback),
+                actionItems.js (overdue/sorting), validation.js
+tests/          Unit tests, run with `npm test` (Node's built-in runner)
 data/           db.json — created automatically on first run
 ```
 
