@@ -5,6 +5,7 @@ import StatCard from "@/components/StatCard";
 import MeetingCard from "@/components/MeetingCard";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import ErrorState from "@/components/ErrorState";
+import { isOverdue } from "@/lib/actionItems";
 /** Start/end of the current week (Monday–Sunday) for the "this week" stat. */
 function currentWeekRange() {
     const now = new Date();
@@ -28,6 +29,7 @@ export default function DashboardPage() {
         return d >= start && d < end;
     }).length;
     const openActions = actions.filter((a) => !a.done);
+    const overdueCount = actions.filter((a) => isOverdue(a)).length;
     const donePct = actions.length === 0 ? 0 : Math.round((actions.filter((a) => a.done).length / actions.length) * 100);
     const recent = meetings
         .filter((m) => m.status === "completed")
@@ -51,7 +53,7 @@ export default function DashboardPage() {
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Total meetings" value={meetings.length} icon="🗂️"/>
         <StatCard label="Meetings this week" value={thisWeek} icon="🗓️"/>
-        <StatCard label="Open action items" value={openActions.length} icon="✅"/>
+        <StatCard label="Open action items" value={openActions.length} icon="✅" hint={overdueCount > 0 ? `⚠️ ${overdueCount} overdue` : "None overdue"}/>
         <StatCard label="Action items done" value={`${donePct}%`} icon="📈" hint={`${actions.length - openActions.length} of ${actions.length} completed`}/>
       </section>
 

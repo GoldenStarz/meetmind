@@ -4,6 +4,7 @@ import { useApp } from "@/context/AppContext";
 import ActionItemRow from "@/components/ActionItemRow";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import ErrorState from "@/components/ErrorState";
+import { compareActionItems, isOverdue } from "@/lib/actionItems";
 const selectClass = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-200";
 /**
  * Global action-items page: every follow-up across all meetings,
@@ -20,16 +21,18 @@ export default function ActionsPage() {
     if (error)
         return <ErrorState message={error} onRetry={refresh}/>;
     const filtered = actions.filter((a) => {
-        const matchesStatus = statusFilter === "all" || (statusFilter === "done" ? a.done : !a.done);
+        const matchesStatus = statusFilter === "all" ||
+            (statusFilter === "done" ? a.done : statusFilter === "overdue" ? isOverdue(a) : !a.done);
         const matchesOwner = ownerFilter === "all" || a.owner === ownerFilter;
         return matchesStatus && matchesOwner;
-    });
+    }).sort(compareActionItems);
     const openCount = actions.filter((a) => !a.done).length;
+    const overdueCount = actions.filter((a) => isOverdue(a)).length;
     return (<div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">Action items</h1>
         <p className="mt-1 text-sm text-slate-500">
-          {openCount} open · {actions.length - openCount} done · {actions.length} total across all meetings
+          {openCount} open{overdueCount > 0 && <> · <span className="font-semibold text-red-600">{overdueCount} overdue</span></>} · {actions.length - openCount} done · {actions.length} total across all meetings
         </p>
       </div>
 
@@ -37,6 +40,7 @@ export default function ActionsPage() {
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={selectClass} aria-label="Filter by status">
           <option value="all">All items</option>
           <option value="open">Open only</option>
+          <option value="overdue">Overdue only</option>
           <option value="done">Done only</option>
         </select>
         <select value={ownerFilter} onChange={(e) => setOwnerFilter(e.target.value)} className={selectClass} aria-label="Filter by owner">
