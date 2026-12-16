@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readDb, writeDb } from "@/lib/store";
+import { isValidDateOnly } from "@/lib/validation";
 /** PATCH /api/actions/[id] — toggle `done` or edit text / owner / dueDate. */
 export async function PATCH(request, { params }) {
     const { id } = await params;
@@ -15,13 +16,23 @@ export async function PATCH(request, { params }) {
     if (!item) {
         return NextResponse.json({ error: "Action item not found." }, { status: 404 });
     }
+    const errors = {};
+    if (typeof body.text === "string" && !body.text.trim())
+        errors.text = "Action item text cannot be empty.";
+    if (typeof body.owner === "string" && !body.owner.trim())
+        errors.owner = "Owner cannot be empty.";
+    if (body.dueDate != null && !isValidDateOnly(body.dueDate))
+        errors.dueDate = "Due date must be a real date in yyyy-mm-dd form.";
+    if (Object.keys(errors).length > 0) {
+        return NextResponse.json({ errors }, { status: 400 });
+    }
     if (typeof body.done === "boolean")
         item.done = body.done;
-    if (typeof body.text === "string" && body.text.trim())
+    if (typeof body.text === "string")
         item.text = body.text.trim();
-    if (typeof body.owner === "string" && body.owner.trim())
+    if (typeof body.owner === "string")
         item.owner = body.owner.trim();
-    if (typeof body.dueDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.dueDate)) {
+    if (isValidDateOnly(body.dueDate)) {
         item.dueDate = body.dueDate;
     }
     else if (body.dueDate === null) {
